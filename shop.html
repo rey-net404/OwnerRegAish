@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6EFE6">
+  <meta name="description" content="Lihat katalog kue, kukis, pastri, dan hidangan penutup Dapoer RegAish.">
+  <title>Katalog Produk | Dapoer RegAish</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/catalog-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div data-site-header></div>
+  <main id="main-content" class="shop-page" tabindex="-1">
+    <header class="shop-heading">
+      <h1>Katalog Produk</h1>
+    </header>
+
+    <section class="shop-controls" aria-label="Cari produk">
+      <label class="shop-search">
+        <span class="visually-hidden">Cari produk berdasarkan nama</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <input type="search" data-product-search placeholder="Cari produk" autocomplete="off">
+      </label>
+      <div class="shop-categories" role="group" aria-label="Pilih kategori produk" data-category-filters>
+        <button class="shop-category is-active" type="button" data-category="All" aria-pressed="true">Semua Kategori</button>
+        <button class="shop-category" type="button" data-category="Cakes" aria-pressed="false">Kue</button>
+        <button class="shop-category" type="button" data-category="Cookies" aria-pressed="false">Kue Kering</button>
+        <button class="shop-category" type="button" data-category="Pastries" aria-pressed="false">Pastri</button>
+        <button class="shop-category" type="button" data-category="Desserts" aria-pressed="false">Hidangan Penutup</button>
+      </div>
+    </section>
+
+    <section class="shop-results" aria-label="Produk">
+      <p class="shop-result-count" data-result-count aria-live="polite"></p>
+      <div class="product-grid shop-product-grid" data-shop-products></div>
+      <p class="shop-empty" data-empty-state hidden>Produk tidak ditemukan. Silakan periksa kembali kata kunci atau kategori yang dipilih.</p>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="title desc">
+  <title id="title">Baking with care</title><desc id="desc">A friendly illustration of hands preparing a golden pastry on a kitchen table.</desc>
+  <rect width="600" height="480" rx="32" fill="#8C7B6B"/><circle cx="488" cy="88" r="72" fill="#F6EFE6" opacity=".65"/><path d="M0 330h600v150H0z" fill="#A8643A" opacity=".7"/>
+  <path d="M116 329c12-68 62-121 128-121s115 53 127 121z" fill="#F6EFE6" stroke="#2B1D14" stroke-width="6"/><path d="M136 294c35-31 68 21 103-4s65 22 98-6" fill="none" stroke="#A8643A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M192 220c-9-31 8-66 40-77 24-36 76-27 87 10 41 7 44 50 13 68l-31 17H207z" fill="#A8643A" stroke="#2B1D14" stroke-width="6"/>
+  <path d="M226 177c12 7 21 22 23 42M265 149c15 18 23 43 20 69M300 160c11 15 16 34 14 53" fill="none" stroke="#E9DCCB" stroke-width="8" stroke-linecap="round"/>
+  <path d="M68 267c40-19 79-21 115-4l25 16-22 35-30-15-28 16-43-7zM532 266c-38-20-78-21-114-4l-25 17 22 34 31-15 27 16 42-8z" fill="#F6EFE6" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M74 364h454" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/><circle cx="488" cy="157" r="9" fill="#A8643A"/><circle cx="454" cy="188" r="5" fill="#2B1D14"/>
+</svg>

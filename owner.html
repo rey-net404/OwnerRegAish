@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6EFE6">
+  <meta name="description" content="Akses aman untuk mengelola katalog produk Dapoer RegAish.">
+  <title>Owner Panel | Dapoer RegAish</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/owner.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/owner.js" defer></script>
+</head>
+<body data-page="owner">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="owner-header">
+    <a class="owner-back" href="index.html" aria-label="Kembali ke halaman utama">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5m7 7-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Tambah Produk</h1>
+    <a class="owner-header__store" href="index.html">Buka Katalog</a>
+  </header>
+  <main id="main-content" class="owner-page" tabindex="-1">
+    <div data-owner-status-slot>
+      <p class="owner-status" data-owner-status role="status" aria-live="polite">Menghubungkan ke Supabase…</p>
+    </div>
+
+    <section class="owner-panel" data-owner-login aria-labelledby="login-title" hidden>
+      <p class="eyebrow">Pengelolaan katalog</p>
+      <h2 id="login-title">Masuk sebagai pemilik</h2>
+      <form data-owner-login-form>
+        <label class="owner-field">
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="username" required>
+        </label>
+        <label class="owner-field">
+          <span>Kata sandi</span>
+          <span class="owner-password">
+            <input name="password" type="password" autocomplete="current-password" required>
+            <button
+              class="owner-password__toggle"
+              type="button"
+              data-password-toggle
+              aria-label="Tampilkan kata sandi"
+            >Lihat</button>
+          </span>
+        </label>
+        <button class="button button--filled" type="submit">Masuk</button>
+      </form>
+      <p class="owner-help">Akun pemilik dikelola secara privat. Pendaftaran umum tidak tersedia.</p>
+    </section>
+
+    <section class="owner-dashboard" data-owner-dashboard hidden aria-labelledby="dashboard-title">
+      <div class="owner-dashboard__tools">
+        <div class="owner-dashboard__status" data-dashboard-status></div>
+        <button class="owner-signout" type="button" data-owner-signout>Sign Out</button>
+      </div>
+      <form class="owner-form" data-product-form>
+        <div class="owner-edit-toolbar" data-edit-toolbar hidden>
+          <p>Sedang mengedit: <strong data-edit-name></strong></p>
+          <button class="owner-cancel-edit" type="button" data-cancel-edit>Batal</button>
+        </div>
+        <section class="owner-photo-section" aria-label="Foto produk">
+          <label class="owner-photo-add">
+            <input
+              name="product_images"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              data-product-images
+            >
+            <span class="owner-photo-add__icon" aria-hidden="true">+</span>
+            <span>Tambahkan Foto</span>
+          </label>
+          <p class="owner-photo-help">Format JPEG, PNG, atau WebP · maksimal 5 MB per foto</p>
+          <div class="owner-image-previews" data-product-previews></div>
+        </section>
+
+        <label class="owner-entry owner-entry--name">
+          <span class="owner-entry__heading">
+            <span>Nama Produk <b aria-hidden="true">*</b></span>
+            <span class="owner-counter" data-name-count>0/120</span>
+          </span>
+          <input name="name" type="text" maxlength="120" placeholder="Masukkan nama produk" required data-name-input>
+        </label>
+
+        <label class="owner-entry owner-entry--description">
+          <span class="owner-entry__heading">
+            <span>Deskripsi Produk <b aria-hidden="true">*</b></span>
+            <span class="owner-counter" data-description-count>0/3000</span>
+          </span>
+          <textarea
+            name="description"
+            rows="4"
+            maxlength="3000"
+            placeholder="Masukkan deskripsi produk"
+            required
+            data-description-input
+          ></textarea>
+        </label>
+
+        <div class="owner-setting-row owner-category-row">
+          <span class="owner-setting-row__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5h16M4 12h16M4 19h16M8 3v4m-4 3v4m8 3v4"/>
+            </svg>
+          </span>
+          <span class="owner-setting-row__label" id="category-label">Kategori <b aria-hidden="true">*</b></span>
+          <select class="owner-select-native" name="category" data-native-select aria-hidden="true" tabindex="-1" required>
+            <option value="Cakes">Kue</option>
+            <option value="Cookies">Kue Kering</option>
+            <option value="Pastries">Pastri</option>
+            <option value="Desserts">Hidangan Penutup</option>
+          </select>
+          <div class="owner-select-control" data-select-control>
+            <button class="owner-select-trigger" type="button" data-select-trigger aria-haspopup="menu" aria-expanded="false" aria-labelledby="category-label category-value">
+              <span id="category-value" data-select-value>Kue</span>
+              <span class="owner-select-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="owner-select-menu" data-select-menu role="menu" aria-label="Pilihan kategori" hidden>
+              <button type="button" role="menuitemradio" data-select-option="Cakes" aria-checked="true">Kue</button>
+              <button type="button" role="menuitemradio" data-select-option="Cookies" aria-checked="false">Kue Kering</button>
+              <button type="button" role="menuitemradio" data-select-option="Pastries" aria-checked="false">Pastri</button>
+              <button type="button" role="menuitemradio" data-select-option="Desserts" aria-checked="false">Hidangan Penutup</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="owner-setting-section" aria-labelledby="pricing-title">
+          <div class="owner-setting-row owner-setting-row--pricing">
+            <span class="owner-setting-row__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7V4h7l11 11-6 6L4 10V7z"/>
+                <circle cx="7.5" cy="7.5" r="1"/>
+              </svg>
+            </span>
+            <span
+              class="owner-setting-row__label"
+              id="pricing-title"
+            >Harga <b aria-hidden="true">*</b></span>
+            <select class="owner-select-native" id="pricing-model" name="pricing_model" data-pricing-model data-native-select aria-hidden="true" tabindex="-1">
+              <option value="product">Per produk</option>
+              <option value="variant">Per varian</option>
+            </select>
+            <div class="owner-select-control" data-select-control>
+              <button class="owner-select-trigger" type="button" data-select-trigger aria-haspopup="menu" aria-expanded="false" aria-labelledby="pricing-title pricing-value">
+                <span id="pricing-value" data-select-value>Per produk</span>
+                <span class="owner-select-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="owner-select-menu" data-select-menu role="menu" aria-label="Pilihan model harga" hidden>
+                <button type="button" role="menuitemradio" data-select-option="product" aria-checked="true">Per produk</button>
+                <button type="button" role="menuitemradio" data-select-option="variant" aria-checked="false">Per varian</button>
+              </div>
+            </div>
+          </div>
+          <div class="owner-setting-content" data-product-pricing>
+            <label class="owner-field">
+              <span>Harga normal (Rp)</span>
+              <input
+                name="regular_price"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="Masukkan nominal harga"
+                required
+              >
+            </label>
+            <label class="owner-discount-toggle">
+              <input name="product_discount_enabled" type="checkbox" data-product-discount>
+              <span>Terapkan diskon</span>
+            </label>
+            <label class="owner-field owner-sale-field" data-product-sale-wrap hidden>
+              <span>Harga diskon (Rp)</span>
+              <input
+                name="sale_price"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="Masukkan nominal harga diskon"
+              >
+            </label>
+          </div>
+          <p class="owner-pricing-hint" data-pricing-hint>Harga ini berlaku untuk seluruh pilihan produk.</p>
+        </section>
+
+        <section class="owner-setting-section owner-variants-section" aria-labelledby="variants-title">
+          <div class="owner-setting-row owner-setting-row--static">
+            <span class="owner-setting-row__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <path d="M8 9h8M8 13h5M8 17h8"/>
+              </svg>
+            </span>
+            <h2 class="owner-setting-row__label" id="variants-title">Varian produk</h2>
+            <span class="owner-row-hint">Pilihan</span>
+          </div>
+          <div class="owner-setting-content">
+            <p class="owner-pricing-hint">
+              Contoh: stroberi atau cokelat. Setiap varian dapat memiliki foto tersendiri.
+            </p>
+            <div class="owner-variants" data-variants></div>
+            <button class="owner-add-variant" type="button" data-add-variant>+ Tambahkan Varian</button>
+          </div>
+        </section>
+
+        <p class="owner-form-status" data-product-form-status role="status" aria-live="polite"></p>
+        <div class="owner-form-actions">
+          <p class="owner-note">Setiap produk yang dipublikasikan akan menampilkan label <strong>Ready by Order</strong>.</p>
+          <button
+            class="button owner-button-draft"
+            type="submit"
+            data-save-product
+            data-publish="false"
+          >Draft</button>
+          <button
+            class="button button--filled owner-button-publish"
+            type="submit"
+            data-save-product
+            data-publish="true"
+          >Upload</button>
+        </div>
+      </form>
+
+      <section class="owner-catalog" aria-labelledby="catalog-title">
+        <div class="owner-catalog__heading">
+          <h2 id="catalog-title">Katalog Produk</h2>
+        </div>
+        <div data-owner-products class="owner-products"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
