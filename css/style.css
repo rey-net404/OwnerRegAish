@@ -1,0 +1,63 @@
+/* Shared design tokens and document foundations. */
+:root {
+  color-scheme: light;
+  --color-text: #2B1D14;
+  --color-background: #F6EFE6;
+  --color-highlight: #E9DCCB;
+  --color-accent-secondary: #8C7B6B;
+  --color-accent: #A8643A;
+  --color-action: #8C4F2F;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --content-width: 1200px;
+  --page-gutter: 16px;
+  --radius-control: 12px;
+  --focus-ring: 0 0 0 3px var(--color-text);
+  --motion-fast: 160ms ease;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--color-text); outline-offset: 3px; }
+main {
+  width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  max-width: var(--content-width);
+  min-height: 45vh;
+  margin-inline: auto;
+  padding-block: var(--space-8);
+}
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  transform: translateY(-160%);
+  background: var(--color-background);
+  border: 2px solid var(--color-action);
+  border-radius: var(--radius-control);
+}
+.skip-link:focus { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title desc">
+  <title id="title">Strawberry layer cake</title><desc id="desc">A softly colored illustration of a strawberry layer cake on a plate.</desc>
+  <rect width="720" height="560" rx="38" fill="#E9DCCB"/><circle cx="562" cy="126" r="94" fill="#A8643A" opacity=".42"/><circle cx="130" cy="420" r="110" fill="#8C7B6B" opacity=".35"/>
+  <path d="M95 438c64-57 136-86 226-86 108 0 214 37 304 107v55H95z" fill="#F6EFE6" opacity=".7"/>
+  <ellipse cx="363" cy="420" rx="222" ry="57" fill="#F6EFE6" stroke="#2B1D14" stroke-width="5"/><ellipse cx="363" cy="412" rx="177" ry="34" fill="#8C7B6B" opacity=".65"/>
+  <path d="M216 269h296l-22 126H238z" fill="#A8643A" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/><path d="M216 269h296v39H216z" fill="#F6EFE6" stroke="#2B1D14" stroke-width="6"/><path d="M240 322c20-21 38 20 58 0s38 20 58 0 38 20 58 0 38 20 58 0 28 0 40 0" fill="none" stroke="#F6EFE6" stroke-width="13" stroke-linecap="round"/>
+  <path d="M218 270c4-25 30-32 49-19 13-36 57-31 65-3 20-31 58-28 70 1 26-23 58-7 60 21z" fill="#F6EFE6" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#A8643A" stroke="#2B1D14" stroke-width="4"><path d="M271 235c-24-33-6-56 15-53 9-20 33-10 31 7 23 8 18 34-7 51z"/><path d="M364 230c-24-33-6-56 15-53 9-20 33-10 31 7 23 8 18 34-7 51z"/><path d="M446 235c-24-33-6-56 15-53 9-20 33-10 31 7 23 8 18 34-7 51z"/></g>
+  <g fill="#F6EFE6"><circle cx="291" cy="213" r="3"/><circle cx="301" cy="229" r="3"/><circle cx="384" cy="210" r="3"/><circle cx="398" cy="226" r="3"/><circle cx="466" cy="214" r="3"/><circle cx="478" cy="231" r="3"/></g>
+  <path d="M550 342l48-94 54 28-48 94z" fill="#A8643A" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/><path d="M580 279l48 28" stroke="#F6EFE6" stroke-width="8"/>
+  <g fill="#2B1D14"><circle cx="150" cy="146" r="5"/><circle cx="590" cy="430" r="5"/><path d="M146 186l10 17 19 3-14 13 3 19-18-9-17 9 3-19-14-13 19-3z"/></g>
+</svg>
