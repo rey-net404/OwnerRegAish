@@ -7,7 +7,8 @@ window.DapoerRegAishConfig = {
     Cakes: "Kue",
     Cookies: "Kue Kering",
     Pastries: "Pastri",
-    Desserts: "Dessert"
+    Desserts: "Dessert",
+    Dishes: "Hidangan"
   },
   sellerWhatsAppNumber: "6289514281396",
   whatsappUrlFor: function (message) {

@@ -1,4 +1,5 @@
 /* Cream Mocha theme: warm cream surfaces, mocha text, and restrained terracotta accents. */
+
 :root {
   color-scheme: light;
   --color-text: #2B1D14;
@@ -10,7 +11,9 @@
   --focus-ring: 0 0 0 3px #8C4F2F;
 }
 
-body { background: var(--color-background); }
+body {
+  background: var(--color-background);
+}
 
 .site-header, .owner-header {
   background: var(--color-background);
@@ -25,76 +28,153 @@ body { background: var(--color-background); }
 }
 
 .site-nav__link:hover, .site-nav__link[aria-current="page"],
-.mobile-nav__link[aria-current="page"] { color: var(--color-action); }
-.site-brand { color: var(--color-text); }
-.site-footer, .site-footer__bottom { border-color: rgb(43 29 20 / 14%); }
+.mobile-nav__link[aria-current="page"] {
+  color: var(--color-action);
+}
 
-.button { color: var(--color-action); border-color: var(--color-action); }
+.site-brand {
+  color: var(--color-text);
+}
+
+.site-footer, .site-footer__bottom {
+  border-color: rgb(43 29 20 / 14%);
+}
+
+.button {
+  color: var(--color-action);
+  border-color: var(--color-action);
+}
+
 .button:hover, .button:active, .button--filled {
   color: var(--color-background);
   background: var(--color-action);
 }
-.button:focus-visible, :focus-visible { outline-color: var(--color-action); }
-.skip-link { color: var(--color-background); background: var(--color-action); border-color: var(--color-action); }
+
+.button:focus-visible, :focus-visible {
+  outline-color: var(--color-action);
+}
+
+.skip-link {
+  color: var(--color-background);
+  background: var(--color-action);
+  border-color: var(--color-action);
+}
 
 .hero__visual > img, .product-card, .product-detail__visual,
 .about-story, .contact-card, .about-journey, .home-cta {
   background-color: var(--color-highlight);
   border-color: rgb(43 29 20 / 12%);
 }
-.hero__note { color: var(--color-background); background: var(--color-action); border-color: var(--color-action); }
-.category-card { border-color: rgb(43 29 20 / 12%); }
-.category-card--cakes, .category-card--pastries { background: var(--color-highlight); }
-.category-card--cookies, .category-card--desserts { background: var(--color-background); }
-.category-card__art svg { fill: var(--color-accent); stroke: var(--color-text); }
-.category-card__art .art-detail { stroke: var(--color-text); }
-.category-card__arrow { border-color: rgb(43 29 20 / 45%); }
 
-.product-card { color: var(--color-text); }
-.product-card:hover, .product-card:focus-visible { border-color: var(--color-action); }
-.product-card__image, .product-detail__visual { background: var(--color-highlight); }
+.hero__note {
+  color: var(--color-background);
+  background: var(--color-action);
+  border-color: var(--color-action);
+}
+
+.category-card {
+  border-color: rgb(43 29 20 / 12%);
+}
+
+.category-card--cakes, .category-card--pastries {
+  background: var(--color-highlight);
+}
+
+.category-card--cookies, .category-card--desserts {
+  background: var(--color-background);
+}
+
+.category-card__art svg {
+  fill: var(--color-accent);
+  stroke: var(--color-text);
+}
+
+.category-card__art .art-detail {
+  stroke: var(--color-text);
+}
+
+.category-card__arrow {
+  border-color: rgb(43 29 20 / 45%);
+}
+
+.product-card {
+  color: var(--color-text);
+}
+
+.product-card:hover, .product-card:focus-visible {
+  border-color: var(--color-action);
+}
+
+.product-card__image, .product-detail__visual {
+  background: var(--color-highlight);
+}
+
 .product-card__availability {
   color: var(--color-action);
   background: rgb(246 239 230 / 94%);
   border-color: rgb(140 123 107 / 24%);
 }
+
 .product-card__category, .product-card__description, .featured-supporting,
 .site-footer__grid p, .site-footer__bottom, .social-placeholder,
 .product-card__regular-price, .price-regular, .product-detail__regular-price,
-.shop-result-count { color: var(--color-accent-secondary); }
-.product-card__hint { color: var(--color-background); background: var(--color-action); }
+.shop-result-count {
+  color: var(--color-accent-secondary);
+}
+
+.product-card__hint {
+  color: var(--color-background);
+  background: var(--color-action);
+}
 
 .product-gallery__arrow, .product-gallery__position {
   color: var(--color-text);
   background: rgb(246 239 230 / 94%);
   border-color: rgb(43 29 20 / 18%);
 }
+
 .product-variant-option, .shop-category, .shop-search, .shop-empty {
   color: var(--color-text);
   border-color: rgb(43 29 20 / 24%);
 }
+
 .product-variant-option:hover, .product-variant-option.is-selected,
-.shop-category:hover { border-color: var(--color-action); }
+.shop-category:hover {
+  border-color: var(--color-action);
+}
+
 .product-variant-option.is-selected, .shop-category.is-active {
   color: var(--color-action);
   background: rgb(140 79 47 / 8%);
   border-color: var(--color-action);
   box-shadow: inset 0 0 0 1px var(--color-action);
 }
+
 .shop-search:focus-within {
   background: var(--color-background);
   border-color: var(--color-action);
   box-shadow: 0 0 0 3px rgb(140 79 47 / 15%);
 }
-.shop-search input::placeholder { color: var(--color-accent-secondary); }
-.about-story__year, .contact-card__detail { color: var(--color-action); }
-.page-intro__title { color: #F6EFE6; }
+
+.shop-search input::placeholder {
+  color: var(--color-accent-secondary);
+}
+
+.about-story__year, .contact-card__detail {
+  color: var(--color-action);
+}
+
+.page-intro__title {
+  color: #F6EFE6;
+}
+
 .page-intro__banner--about {
-  background-image:
-    linear-gradient(to bottom, rgb(246 239 230 / 8%) 0%, rgb(246 239 230 / 16%) 38%, rgb(246 239 230 / 80%) 75%, var(--color-background) 100%),
+  background-image: linear-gradient(to bottom, rgb(246 239 230 / 8%) 0%, rgb(246 239 230 / 16%) 38%, rgb(246 239 230 / 80%) 75%, var(--color-background) 100%),
     url("../assets/images/cokmed.jpeg");
 }
 
 @media (max-width: 767px) {
-  .mobile-nav__link[aria-current="page"] { background: rgb(140 79 47 / 8%); }
+  .mobile-nav__link[aria-current="page"] {
+    background: rgb(140 79 47 / 8%);
+  }
 }

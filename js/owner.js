@@ -64,6 +64,7 @@
     productFormStatus.classList.toggle("is-error", Boolean(isError));
   };
 
+
   const selectControls = Array.from(document.querySelectorAll("[data-select-control]"));
   const syncCustomSelect = function (control) {
     const nativeSelect = control.parentElement.querySelector("[data-native-select]");

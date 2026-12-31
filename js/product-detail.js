@@ -67,7 +67,7 @@
       : "";
     const config = window.DapoerRegAishConfig || {};
     const category = config.categoryLabels && config.categoryLabels[product.category] || product.category;
-    mount.innerHTML = '<article class="product-detail"><div class="product-detail__visual" data-product-gallery role="group" aria-label="Galeri foto produk"><img data-detail-image src="' + escapeHtml(gallery[0].src) + '" alt="' + escapeHtml(gallery[0].alt) + '" width="640" height="480" loading="eager"><span class="product-card__availability">Ready by Order</span>' + galleryControls + '</div><div class="product-detail__content"><p class="eyebrow">' + escapeHtml(category) + '</p><h1>' + escapeHtml(product.name) + '</h1><div class="product-detail__price-group" aria-live="polite"><p class="product-detail__price" data-detail-price></p><p class="product-detail__regular-price" data-detail-regular-price hidden><s></s></p></div>' + variantMarkup + '<p class="product-detail__description">' + escapeHtml(product.description || product.shortDescription || "") + '</p>' + detailsMarkup + '<div class="product-detail__actions"><a class="button button--filled product-detail__contact" data-contact-seller href="#" target="_blank" rel="noopener noreferrer">Hubungi penjual <span class="visually-hidden">(WhatsApp akan dibuka di tab baru)</span></a><a class="text-link" href="shop.html">Kembali ke katalog produk <span aria-hidden="true">↗</span></a></div></div></article>';
+    mount.innerHTML = '<button class="product-back" type="button" data-product-back aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><article class="product-detail"><div class="product-detail__visual" data-product-gallery role="group" aria-label="Galeri foto produk"><img data-detail-image src="' + escapeHtml(gallery[0].src) + '" alt="' + escapeHtml(gallery[0].alt) + '" width="640" height="480" loading="eager"><span class="product-card__availability">Ready by Order</span>' + galleryControls + '</div><div class="product-detail__content"><p class="eyebrow">' + escapeHtml(category) + '</p><h1>' + escapeHtml(product.name) + '</h1><div class="product-detail__price-group" aria-live="polite"><p class="product-detail__price" data-detail-price></p><p class="product-detail__regular-price" data-detail-regular-price hidden><s></s></p></div>' + variantMarkup + '<p class="product-detail__description">' + escapeHtml(product.description || product.shortDescription || "") + '</p>' + detailsMarkup + '<div class="product-detail__actions"><a class="button button--filled product-detail__contact" data-contact-seller href="#" target="_blank" rel="noopener noreferrer">Hubungi penjual <span class="visually-hidden">(WhatsApp akan dibuka di tab baru)</span></a><button class="button product-detail__add-to-cart" type="button" data-add-to-cart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L21 8H6M9 19a1 1 0 1 0 0 .01M17 19a1 1 0 1 0 0 .01"/></svg>Tambah ke Keranjang</button></div></div></article>';
 
     const image = mount.querySelector("[data-detail-image]");
     const galleryMount = mount.querySelector("[data-product-gallery]");
@@ -75,6 +75,7 @@
     const priceMount = mount.querySelector("[data-detail-price]");
     const regularPriceMount = mount.querySelector("[data-detail-regular-price]");
     const contact = mount.querySelector("[data-contact-seller]");
+    const addToCartButton = mount.querySelector("[data-add-to-cart]");
     let selectedVariant = null;
     let activeImageIndex = 0;
     let imageSwapTimer;
@@ -157,6 +158,19 @@
 
     mount.querySelectorAll("[data-variant-index]").forEach(function (button) {
       button.addEventListener("click", function () { selectVariant(button); });
+    });
+    addToCartButton.addEventListener("click", function () {
+      if (window.DapoerCart && typeof window.DapoerCart.addProduct === "function") {
+        window.DapoerCart.addProduct(product);
+      }
+    });
+    mount.querySelector("[data-product-back]").addEventListener("click", function () {
+      const previousPage = document.referrer ? new URL(document.referrer, window.location.href) : null;
+      if (window.history.length > 1 && previousPage && previousPage.origin === window.location.origin) {
+        window.history.back();
+      } else {
+        window.location.href = "shop.html";
+      }
     });
     const previousButton = mount.querySelector("[data-gallery-prev]");
     const nextButton = mount.querySelector("[data-gallery-next]");

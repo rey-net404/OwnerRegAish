@@ -44,7 +44,7 @@
 
   const header = document.querySelector("[data-site-header]");
   if (header) {
-    header.innerHTML = '<header class="site-header"><div class="site-header__inner"><a class="site-brand" href="index.html">Dapoer RegAish</a><nav class="site-nav" aria-label="Navigasi utama"><ul class="site-nav__list">' + navItems(false) + '</ul></nav></div></header>' +
+    header.innerHTML = '<header class="site-header"><div class="site-header__inner"><a class="site-brand" href="index.html">Dapoer RegAish</a><button class="site-cart-trigger" type="button" data-cart-open aria-label="Buka keranjang" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L21 8H6M9 19a1 1 0 1 0 0 .01M17 19a1 1 0 1 0 0 .01"/></svg><span class="site-cart-trigger__count" data-cart-count>0</span></button><nav class="site-nav" aria-label="Navigasi utama"><ul class="site-nav__list">' + navItems(false) + '</ul></nav></div></header>' +
       '<nav class="mobile-nav" aria-label="Navigasi seluler"><ul class="mobile-nav__list">' + navItems(true) + '</ul></nav>';
   }
 
